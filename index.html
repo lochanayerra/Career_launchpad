@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Career Launchpad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>IT Career Launchpad</h1>
+      <p>Your personal practice and upskilling dashboard for students to practice coding and interviews in one place</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('overview')">Overview</button>
+      <button class="tab" onclick="switchTab('dsa')">DSA Tracker</button>
+      <button class="tab" onclick="switchTab('roadmap')">Skill Roadmap</button>
+      <button class="tab" onclick="switchTab('companies')">Top Companies</button>
+      <button class="tab" onclick="switchTab('interview')">Interview Prep</button>
+      <button class="tab" onclick="switchTab('resume')">Resume Tips</button>
+      <button class="tab" onclick="switchTab('resources')">Resources</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div id="panel-overview" class="panel active">
+      <div class="grid4">
+        <div class="card"><div class="card-title">DSA Progress</div><div class="card-value" id="dsa-pct">0%</div></div>
+        <div class="card"><div class="card-title">Interview Checklist</div><div class="card-value" id="chk-pct">0%</div></div>
+        <div class="card"><div class="card-title">Skills to Learn</div><div class="card-value">12</div></div>
+        <div class="card"><div class="card-title">Companies Hiring</div><div class="card-value">8+</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="section-title">Quick DSA Summary</div>
+          <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span style="color:var(--color-text-secondary)">Arrays & Strings</span><span id="prog-as">0/13</span></div><div class="progress-bar-wrap"><div class="progress-bar" id="bar-as" style="width:0%"></div></div></div>
+          <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span style="color:var(--color-text-secondary)">Trees & Graphs</span><span id="prog-tg">0/12</span></div><div class="progress-bar-wrap"><div class="progress-bar" id="bar-tg" style="width:0%"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span style="color:var(--color-text-secondary)">DP & Recursion</span><span id="prog-dp">0/8</span></div><div class="progress-bar-wrap"><div class="progress-bar" id="bar-dp" style="width:0%"></div></div></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Hot Skills Right Now</div>
+          <div>
+            <span class="skill-tag hot">React</span><span class="skill-tag hot">Node.js</span><span class="skill-tag hot">Python</span>
+            <span class="skill-tag hot">SQL</span><span class="skill-tag hot">Docker</span><span class="skill-tag hot">AWS</span>
+            <span class="skill-tag">C++</span><span class="skill-tag">Java</span><span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">Git</span><span class="skill-tag">Linux</span><span class="skill-tag">DSA</span>
+          </div>
+          <div style="margin-top:12px;font-size:12px;color:var(--color-text-secondary)">Blue = high demand in 2025 job market</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DSA TRACKER -->
+    <div id="panel-dsa" class="panel">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">Arrays & Strings</div>
+        <div id="dsa-as">
+          <div class="topic-header" onclick="toggleTopic('as', 0)">
+            <div class="topic-info">
+              <span class="topic-name">Two Pointers Technique</span>
+              <span class="topic-progress" id="progress-as-0">0/3 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-as-0" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 0, 0)" id="prob-as-0-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Container With Most Water</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/container-with-most-water/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 0, 1)" id="prob-as-0-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">3Sum</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/3sum/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 0, 2)" id="prob-as-0-2"></div>
+              <div class="problem-details">
+                <div class="problem-title">Trapping Rain Water</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-hard">Hard</span>
+                  <a href="https://leetcode.com/problems/trapping-rain-water/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('as', 1)">
+            <div class="topic-info">
+              <span class="topic-name">Sliding Window</span>
+              <span class="topic-progress" id="progress-as-1">0/3 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-as-1" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 1, 0)" id="prob-as-1-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Maximum Subarray</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/maximum-subarray/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 1, 1)" id="prob-as-1-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Longest Substring Without Repeating Characters</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 1, 2)" id="prob-as-1-2"></div>
+              <div class="problem-details">
+                <div class="problem-title">Minimum Window Substring</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-hard">Hard</span>
+                  <a href="https://leetcode.com/problems/minimum-window-substring/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('as', 2)">
+            <div class="topic-info">
+              <span class="topic-name">Binary Search</span>
+              <span class="topic-progress" id="progress-as-2">0/3 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-as-2" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 2, 0)" id="prob-as-2-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Search in Rotated Sorted Array</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 2, 1)" id="prob-as-2-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Find First and Last Position of Element in Sorted Array</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 2, 2)" id="prob-as-2-2"></div>
+              <div class="problem-details">
+                <div class="problem-title">Median of Two Sorted Arrays</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-hard">Hard</span>
+                  <a href="https://leetcode.com/problems/median-of-two-sorted-arrays/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('as', 3)">
+            <div class="topic-info">
+              <span class="topic-name">Kadane's Algorithm</span>
+              <span class="topic-progress" id="progress-as-3">0/2 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-as-3" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 3, 0)" id="prob-as-3-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Maximum Subarray</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/maximum-subarray/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 3, 1)" id="prob-as-3-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Maximum Product Subarray</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/maximum-product-subarray/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('as', 4)">
+            <div class="topic-info">
+              <span class="topic-name">Prefix Sum</span>
+              <span class="topic-progress" id="progress-as-4">0/2 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-as-4" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 4, 0)" id="prob-as-4-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Range Sum Query - Immutable</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-easy">Easy</span>
+                  <a href="https://leetcode.com/problems/range-sum-query-immutable/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('as', 4, 1)" id="prob-as-4-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Subarray Sum Equals K</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/subarray-sum-equals-k/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">Trees & Graphs</div>
+        <div id="dsa-tg">
+          <div class="topic-header" onclick="toggleTopic('tg', 0)">
+            <div class="topic-info">
+              <span class="topic-name">BFS & DFS Traversal</span>
+              <span class="topic-progress" id="progress-tg-0">0/3 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-tg-0" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 0, 0)" id="prob-tg-0-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Binary Tree Level Order Traversal</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 0, 1)" id="prob-tg-0-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Number of Islands</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/number-of-islands/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 0, 2)" id="prob-tg-0-2"></div>
+              <div class="problem-details">
+                <div class="problem-title">Clone Graph</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/clone-graph/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('tg', 1)">
+            <div class="topic-info">
+              <span class="topic-name">Binary Search Tree</span>
+              <span class="topic-progress" id="progress-tg-1">0/3 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-tg-1" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 1, 0)" id="prob-tg-1-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Validate Binary Search Tree</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 1, 1)" id="prob-tg-1-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Kth Smallest Element in a BST</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 1, 2)" id="prob-tg-1-2"></div>
+              <div class="problem-details">
+                <div class="problem-title">Binary Tree Maximum Path Sum</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-hard">Hard</span>
+                  <a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('tg', 2)">
+            <div class="topic-info">
+              <span class="topic-name">Lowest Common Ancestor</span>
+              <span class="topic-progress" id="progress-tg-2">0/2 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-tg-2" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 2, 0)" id="prob-tg-2-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Lowest Common Ancestor of a Binary Tree</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 2, 1)" id="prob-tg-2-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Lowest Common Ancestor of a Binary Search Tree</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-easy">Easy</span>
+                  <a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('tg', 3)">
+            <div class="topic-info">
+              <span class="topic-name">Dijkstra's Shortest Path</span>
+              <span class="topic-progress" id="progress-tg-3">0/2 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-tg-3" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 3, 0)" id="prob-tg-3-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Network Delay Time</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/network-delay-time/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 3, 1)" id="prob-tg-3-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Path with Maximum Probability</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/path-with-maximum-probability/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('tg', 4)">
+            <div class="topic-info">
+              <span class="topic-name">Topological Sort</span>
+              <span class="topic-progress" id="progress-tg-4">0/2 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-tg-4" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 4, 0)" id="prob-tg-4-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Course Schedule</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/course-schedule/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('tg', 4, 1)" id="prob-tg-4-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Course Schedule II</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/course-schedule-ii/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title">DP & Recursion</div>
+        <div id="dsa-dp">
+          <div class="topic-header" onclick="toggleTopic('dp', 0)">
+            <div class="topic-info">
+              <span class="topic-name">Fibonacci / Memoization</span>
+              <span class="topic-progress" id="progress-dp-0">0/2 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-dp-0" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('dp', 0, 0)" id="prob-dp-0-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Climbing Stairs</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-easy">Easy</span>
+                  <a href="https://leetcode.com/problems/climbing-stairs/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('dp', 0, 1)" id="prob-dp-0-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">House Robber</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/house-robber/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('dp', 1)">
+            <div class="topic-info">
+              <span class="topic-name">0/1 Knapsack</span>
+              <span class="topic-progress" id="progress-dp-1">0/2 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-dp-1" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('dp', 1, 0)" id="prob-dp-1-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Partition Equal Subset Sum</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/partition-equal-subset-sum/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('dp', 1, 1)" id="prob-dp-1-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Target Sum</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/target-sum/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('dp', 2)">
+            <div class="topic-info">
+              <span class="topic-name">Longest Common Subsequence</span>
+              <span class="topic-progress" id="progress-dp-2">0/2 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-dp-2" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('dp', 2, 0)" id="prob-dp-2-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Longest Common Subsequence</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-med">Medium</span>
+                  <a href="https://leetcode.com/problems/longest-common-subsequence/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('dp', 2, 1)" id="prob-dp-2-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Edit Distance</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-hard">Hard</span>
+                  <a href="https://leetcode.com/problems/edit-distance/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-header" onclick="toggleTopic('dp', 3)">
+            <div class="topic-info">
+              <span class="topic-name">Matrix Chain Multiplication</span>
+              <span class="topic-progress" id="progress-dp-3">0/2 solved</span>
+            </div>
+            <span class="topic-toggle">▼</span>
+          </div>
+          <div class="problems-list" id="problems-dp-3" style="display: none;">
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('dp', 3, 0)" id="prob-dp-3-0"></div>
+              <div class="problem-details">
+                <div class="problem-title">Burst Balloons</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-hard">Hard</span>
+                  <a href="https://leetcode.com/problems/burst-balloons/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+            <div class="problem-item">
+              <div class="problem-check" onclick="toggleProblem('dp', 3, 1)" id="prob-dp-3-1"></div>
+              <div class="problem-details">
+                <div class="problem-title">Minimum Cost to Merge Stones</div>
+                <div class="problem-meta">
+                  <span class="difficulty diff-hard">Hard</span>
+                  <a href="https://leetcode.com/problems/minimum-cost-to-merge-stones/" target="_blank" class="platform-link">LeetCode</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div id="panel-roadmap" class="panel">
+      <!-- Career Path Selector -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-title">Choose Your Career Path</div>
+        <div class="career-selector">
+          <button class="career-tab active" onclick="switchCareer('sde')">Software Engineer</button>
+          <button class="career-tab" onclick="switchCareer('data')">Data Science</button>
+          <button class="career-tab" onclick="switchCareer('devops')">DevOps Engineer</button>
+          <button class="career-tab" onclick="switchCareer('qa')">QA Automation</button>
+          <button class="career-tab" onclick="switchCareer('product')">Product Manager</button>
+          <button class="career-tab" onclick="switchCareer('design')">UI/UX Designer</button>
+        </div>
+      </div>
+
+      <!-- SDE Roadmap -->
+      <div id="career-sde" class="career-content active">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="section-title">🚀 Software Development Engineer (SDE) Roadmap</div>
+          <div class="roadmap-highlight" style="margin-bottom:12px; padding:12px; background: rgba(36, 123, 255, 0.07); border:1px solid rgba(36,123,255,0.2); border-radius:8px;">
+            <p><strong>Learn:</strong> Core CS, DSA, system design, language mastery, clean code, API architecture.</p>
+            <p><strong>Do:</strong> Build full-stack apps, solve 250+ problems, contribute OSS, run mock interviews, design projects for resume.</p>
+          </div>
+          <div class="roadmap-container">
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">📚 Year 1 — Programming Foundations</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Master one programming language, learn DSA basics, understand computer science fundamentals.<br>
+                  <strong>Technologies:</strong> C++/Java/Python, Git, Linux basics<br>
+                  <strong>Practice:</strong> 200+ LeetCode problems, build 5+ mini projects<br>
+                  <strong>Certifications:</strong> None required yet<br>
+                  <strong>Expected CTC:</strong> ₹3-5 LPA (Internship)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">C++/Java/Python</span>
+                  <span class="skill-tag hot">DSA</span>
+                  <span class="skill-tag">OOPS</span>
+                  <span class="skill-tag">Git</span>
+                </div>
+                <div class="step-resources">
+                  <strong>Resources:</strong>
+                  <a href="https://www.geeksforgeeks.org/data-structures/" target="_blank">GeeksForGeeks DSA</a> |
+                  <a href="https://leetcode.com" target="_blank">LeetCode</a> |
+                  <a href="https://cs50.harvard.edu" target="_blank">CS50</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">🌐 Year 2 — Full Stack Development</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Web development, databases, API design, version control<br>
+                  <strong>Technologies:</strong> HTML/CSS/JS, React/Node.js, SQL/NoSQL, REST APIs<br>
+                  <strong>Practice:</strong> Build 3+ full-stack projects, contribute to open source<br>
+                  <strong>Certifications:</strong> AWS Cloud Practitioner, MongoDB Certified Developer<br>
+                  <strong>Expected CTC:</strong> ₹6-12 LPA (Entry Level)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">React</span>
+                  <span class="skill-tag hot">Node.js</span>
+                  <span class="skill-tag hot">SQL</span>
+                  <span class="skill-tag">MongoDB</span>
+                  <span class="skill-tag">REST APIs</span>
+                </div>
+                <div class="step-resources">
+                  <strong>Resources:</strong>
+                  <a href="https://www.freecodecamp.org" target="_blank">freeCodeCamp</a> |
+                  <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a> |
+                  <a href="https://github.com" target="_blank">GitHub</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">☁️ Year 3 — Cloud & Advanced Topics</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Cloud computing, system design, microservices, DevOps basics<br>
+                  <strong>Technologies:</strong> AWS/GCP/Azure, Docker, Kubernetes, System Design<br>
+                  <strong>Practice:</strong> Deploy applications, design scalable systems, get internship<br>
+                  <strong>Certifications:</strong> AWS Solutions Architect, Docker Certified Associate<br>
+                  <strong>Expected CTC:</strong> ₹12-20 LPA (Mid Level)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">AWS</span>
+                  <span class="skill-tag hot">Docker</span>
+                  <span class="skill-tag">System Design</span>
+                  <span class="skill-tag">Kubernetes</span>
+                  <span class="skill-tag">Microservices</span>
+                </div>
+                <div class="step-resources">
+                  <strong>Resources:</strong>
+                  <a href="https://aws.amazon.com/training/" target="_blank">AWS Training</a> |
+                  <a href="https://systemdesign.one" target="_blank">System Design Primer</a> |
+                  <a href="https://kubernetes.io/docs/tutorials/" target="_blank">K8s Tutorials</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div></div>
+              <div class="step-body">
+                <div class="step-title">🎯 Final Year — Interview Ready</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Advanced algorithms, leadership, communication, domain expertise<br>
+                  <strong>Technologies:</strong> Choose specialization (AI/ML, Blockchain, etc.)<br>
+                  <strong>Practice:</strong> 300+ LeetCode, 5+ mock interviews, build portfolio<br>
+                  <strong>Certifications:</strong> Specialized certs based on chosen track<br>
+                  <strong>Expected CTC:</strong> ₹15-35 LPA (SDE-1)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">LeetCode 300+</span>
+                  <span class="skill-tag hot">Mock Interviews</span>
+                  <span class="skill-tag">Portfolio</span>
+                  <span class="skill-tag">Leadership</span>
+                </div>
+                <div class="step-resources">
+                  <strong>Resources:</strong>
+                  <a href="https://interviewing.io" target="_blank">Interviewing.io</a> |
+                  <a href="https://pramp.com" target="_blank">Pramp</a> |
+                  <a href="https://github.com" target="_blank">Build Portfolio</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Science Roadmap -->
+      <div id="career-data" class="career-content">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="section-title">📊 Data Science / ML Engineer Roadmap</div>
+          <div class="roadmap-highlight" style="margin-bottom:12px; padding:12px; background: rgba(17, 107, 50, 0.07); border:1px solid rgba(17,107,50,0.2); border-radius:8px;">
+            <p><strong>Learn:</strong> Statistics, ML algorithms, data pipelines, model evaluation, MLOps.</p>
+            <p><strong>Do:</strong> Execute end-to-end projects, Kaggle competitions, deploy models, present insights.</p>
+          </div>
+          <div class="roadmap-container">
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">📈 Year 1 — Mathematics & Programming</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Statistics, linear algebra, Python programming, data structures<br>
+                  <strong>Technologies:</strong> Python, NumPy, Pandas, SQL, Git<br>
+                  <strong>Practice:</strong> Kaggle competitions, data analysis projects<br>
+                  <strong>Certifications:</strong> Google Data Analytics, IBM Data Science<br>
+                  <strong>Expected CTC:</strong> ₹4-6 LPA (Internship)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Python</span>
+                  <span class="skill-tag hot">Statistics</span>
+                  <span class="skill-tag">NumPy</span>
+                  <span class="skill-tag">Pandas</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">🤖 Year 2 — Machine Learning Fundamentals</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> ML algorithms, data preprocessing, model evaluation<br>
+                  <strong>Technologies:</strong> Scikit-learn, TensorFlow, Matplotlib, Jupyter<br>
+                  <strong>Practice:</strong> Build 5+ ML models, participate in Kaggle<br>
+                  <strong>Certifications:</strong> Coursera ML Specialization, TensorFlow Developer<br>
+                  <strong>Expected CTC:</strong> ₹8-15 LPA (Entry Level)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Scikit-learn</span>
+                  <span class="skill-tag hot">TensorFlow</span>
+                  <span class="skill-tag">Kaggle</span>
+                  <span class="skill-tag">Jupyter</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">🔬 Year 3 — Deep Learning & MLOps</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Deep learning, computer vision, NLP, MLOps<br>
+                  <strong>Technologies:</strong> PyTorch, OpenCV, Hugging Face, MLflow<br>
+                  <strong>Practice:</strong> Deploy ML models, research papers, industry projects<br>
+                  <strong>Certifications:</strong> AWS ML Specialty, Google Cloud ML Engineer<br>
+                  <strong>Expected CTC:</strong> ₹15-25 LPA (Mid Level)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">PyTorch</span>
+                  <span class="skill-tag">Deep Learning</span>
+                  <span class="skill-tag">MLOps</span>
+                  <span class="skill-tag">Computer Vision</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div></div>
+              <div class="step-body">
+                <div class="step-title">🚀 Final Year — Industry Ready</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Advanced ML, big data, leadership, domain expertise<br>
+                  <strong>Technologies:</strong> Spark, Kafka, Airflow, specialized tools<br>
+                  <strong>Practice:</strong> End-to-end ML projects, research publications<br>
+                  <strong>Certifications:</strong> Advanced cloud ML certs, domain-specific certs<br>
+                  <strong>Expected CTC:</strong> ₹20-40 LPA (ML Engineer)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Big Data</span>
+                  <span class="skill-tag">Research</span>
+                  <span class="skill-tag">Leadership</span>
+                  <span class="skill-tag">Domain Expertise</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DevOps Roadmap -->
+      <div id="career-devops" class="career-content">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="section-title">⚙️ DevOps Engineer Roadmap</div>
+          <div class="roadmap-highlight" style="margin-bottom:12px; padding:12px; background: rgba(230, 126, 34, 0.07); border:1px solid rgba(230,126,34,0.2); border-radius:8px;">
+            <p><strong>Learn:</strong> Linux, scripting, container orchestration, infrastructure as code, monitoring.</p>
+            <p><strong>Do:</strong> Build CI/CD pipelines, automate infrastructure, deploy microservices, manage logs and incidents.</p>
+          </div>
+          <div class="roadmap-container">
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">🔧 Year 1 — Linux & Scripting</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Linux administration, shell scripting, networking basics<br>
+                  <strong>Technologies:</strong> Linux, Bash, Python, Git, Docker basics<br>
+                  <strong>Practice:</strong> Set up personal server, automate daily tasks<br>
+                  <strong>Certifications:</strong> Linux Professional Institute, CompTIA Linux+<br>
+                  <strong>Expected CTC:</strong> ₹4-7 LPA (Internship)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Linux</span>
+                  <span class="skill-tag hot">Bash</span>
+                  <span class="skill-tag">Python</span>
+                  <span class="skill-tag">Git</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">🐳 Year 2 — Containerization & CI/CD</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Containerization, orchestration, CI/CD pipelines<br>
+                  <strong>Technologies:</strong> Docker, Kubernetes, Jenkins, GitLab CI<br>
+                  <strong>Practice:</strong> Deploy containerized apps, set up CI/CD pipelines<br>
+                  <strong>Certifications:</strong> Docker Certified Associate, Kubernetes CKA<br>
+                  <strong>Expected CTC:</strong> ₹8-15 LPA (Entry Level)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Docker</span>
+                  <span class="skill-tag hot">Kubernetes</span>
+                  <span class="skill-tag">Jenkins</span>
+                  <span class="skill-tag">CI/CD</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">☁️ Year 3 — Cloud & Infrastructure</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Cloud platforms, IaC, monitoring, security<br>
+                  <strong>Technologies:</strong> AWS/GCP/Azure, Terraform, Prometheus, ELK stack<br>
+                  <strong>Practice:</strong> Design cloud infrastructure, implement monitoring<br>
+                  <strong>Certifications:</strong> AWS DevOps Professional, Terraform Associate<br>
+                  <strong>Expected CTC:</strong> ₹15-25 LPA (Mid Level)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">AWS</span>
+                  <span class="skill-tag">Terraform</span>
+                  <span class="skill-tag">Monitoring</span>
+                  <span class="skill-tag">Security</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div></div>
+              <div class="step-body">
+                <div class="step-title">🎯 Final Year — Site Reliability Engineering</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> SRE practices, chaos engineering, advanced automation<br>
+                  <strong>Technologies:</strong> Service mesh, advanced K8s, custom tooling<br>
+                  <strong>Practice:</strong> Lead DevOps initiatives, implement SRE practices<br>
+                  <strong>Certifications:</strong> Google Cloud DevOps Engineer, SRE certs<br>
+                  <strong>Expected CTC:</strong> ₹20-35 LPA (Senior DevOps)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">SRE</span>
+                  <span class="skill-tag">Chaos Engineering</span>
+                  <span class="skill-tag">Service Mesh</span>
+                  <span class="skill-tag">Leadership</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QA Roadmap -->
+      <div id="career-qa" class="career-content">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="section-title">🧪 QA Automation Engineer Roadmap</div>
+          <div class="roadmap-highlight" style="margin-bottom:12px; padding:12px; background: rgba(52, 73, 94, 0.07); border:1px solid rgba(52,73,94,0.2); border-radius:8px;">
+            <p><strong>Learn:</strong> Test methodologies, automation architecture, API testing, performance testing.</p>
+            <p><strong>Do:</strong> Create test suites, automate regression, integrate testing into CI, measure quality KPIs.</p>
+          </div>
+          <div class="roadmap-container">
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">🔍 Year 1 — Manual Testing & SQL</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Manual testing, test case design, database testing<br>
+                  <strong>Technologies:</strong> SQL, Excel, Jira, Postman, Browser dev tools<br>
+                  <strong>Practice:</strong> Write test cases, perform exploratory testing<br>
+                  <strong>Certifications:</strong> ISTQB Foundation, SQL certifications<br>
+                  <strong>Expected CTC:</strong> ₹3-5 LPA (Internship)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Manual Testing</span>
+                  <span class="skill-tag hot">SQL</span>
+                  <span class="skill-tag">Jira</span>
+                  <span class="skill-tag">Postman</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">⚙️ Year 2 — Automation Testing</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Test automation, scripting, framework design<br>
+                  <strong>Technologies:</strong> Selenium, Java/Python, TestNG/JUnit, Maven<br>
+                  <strong>Practice:</strong> Automate 50+ test cases, create test frameworks<br>
+                  <strong>Certifications:</strong> Selenium certifications, ISTQB Advanced<br>
+                  <strong>Expected CTC:</strong> ₹6-12 LPA (Entry Level)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Selenium</span>
+                  <span class="skill-tag hot">Java/Python</span>
+                  <span class="skill-tag">TestNG</span>
+                  <span class="skill-tag">Maven</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">🚀 Year 3 — Advanced Testing & CI/CD</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> API testing, performance testing, CI/CD integration<br>
+                  <strong>Technologies:</strong> Rest Assured, JMeter, Jenkins, Appium, Cypress<br>
+                  <strong>Practice:</strong> Performance testing, mobile automation, CI/CD pipelines<br>
+                  <strong>Certifications:</strong> Certified Scrum Master, Performance Testing certs<br>
+                  <strong>Expected CTC:</strong> ₹12-20 LPA (Mid Level)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">API Testing</span>
+                  <span class="skill-tag">Performance Testing</span>
+                  <span class="skill-tag">Jenkins</span>
+                  <span class="skill-tag">Appium</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div></div>
+              <div class="step-body">
+                <div class="step-title">🎯 Final Year — Test Engineering Leadership</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Test strategy, team leadership, quality advocacy<br>
+                  <strong>Technologies:</strong> Advanced tools, custom frameworks, AI testing<br>
+                  <strong>Practice:</strong> Lead QA initiatives, mentor juniors, implement best practices<br>
+                  <strong>Certifications:</strong> ISTQB Expert, Leadership certifications<br>
+                  <strong>Expected CTC:</strong> ₹18-30 LPA (Senior QA Lead)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Test Strategy</span>
+                  <span class="skill-tag">Leadership</span>
+                  <span class="skill-tag">AI Testing</span>
+                  <span class="skill-tag">Quality Advocacy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Manager Roadmap -->
+      <div id="career-product" class="career-content">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="section-title">📱 Product Manager Roadmap</div>
+          <div class="roadmap-highlight" style="margin-bottom:12px; padding:12px; background: rgba(142, 68, 173, 0.07); border:1px solid rgba(142,68,173,0.2); border-radius:8px;">
+            <p><strong>Learn:</strong> Product discovery, user research, roadmap planning, analytics, stakeholder communication.</p>
+            <p><strong>Do:</strong> Build feature specs, run experiments, prioritize backlog, coordinate cross-functional launches.</p>
+          </div>
+          <div class="roadmap-container">
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">📊 Year 1 — Business & Analytics</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Data analysis, business understanding, basic SQL<br>
+                  <strong>Technologies:</strong> Excel, SQL, Google Analytics, basic Python<br>
+                  <strong>Practice:</strong> Analyze datasets, create dashboards, business case studies<br>
+                  <strong>Certifications:</strong> Google Analytics, SQL certifications<br>
+                  <strong>Expected CTC:</strong> ₹5-8 LPA (Internship)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Data Analysis</span>
+                  <span class="skill-tag hot">SQL</span>
+                  <span class="skill-tag">Excel</span>
+                  <span class="skill-tag">Analytics</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">🎯 Year 2 — Product Fundamentals</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> User research, product strategy, roadmapping<br>
+                  <strong>Technologies:</strong> Figma, Jira, Product management tools<br>
+                  <strong>Practice:</strong> Conduct user interviews, create PRDs, build prototypes<br>
+                  <strong>Certifications:</strong> Product Management certifications, Google PM cert<br>
+                  <strong>Expected CTC:</strong> ₹8-15 LPA (Associate PM)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">User Research</span>
+                  <span class="skill-tag">Product Strategy</span>
+                  <span class="skill-tag">Figma</span>
+                  <span class="skill-tag">Jira</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">🚀 Year 3 — Advanced Product Skills</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> A/B testing, data-driven decisions, stakeholder management<br>
+                  <strong>Technologies:</strong> Advanced analytics, SQL, product analytics platforms<br>
+                  <strong>Practice:</strong> Run A/B tests, manage product launches, cross-functional leadership<br>
+                  <strong>Certifications:</strong> Pragmatic Institute, Reforge programs<br>
+                  <strong>Expected CTC:</strong> ₹15-25 LPA (Product Manager)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">A/B Testing</span>
+                  <span class="skill-tag">Stakeholder Management</span>
+                  <span class="skill-tag">Data-Driven</span>
+                  <span class="skill-tag">Leadership</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div></div>
+              <div class="step-body">
+                <div class="step-title">🏆 Final Year — Senior Product Leadership</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Strategic thinking, team leadership, business acumen<br>
+                  <strong>Technologies:</strong> Advanced PM tools, executive communication<br>
+                  <strong>Practice:</strong> Lead product teams, strategic planning, board presentations<br>
+                  <strong>Certifications:</strong> MBA, executive leadership programs<br>
+                  <strong>Expected CTC:</strong> ₹25-50 LPA (Senior PM)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Strategic Thinking</span>
+                  <span class="skill-tag">Team Leadership</span>
+                  <span class="skill-tag">Business Acumen</span>
+                  <span class="skill-tag">Executive Presence</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UI/UX Designer Roadmap -->
+      <div id="career-design" class="career-content">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="section-title">🎨 UI/UX Designer Roadmap</div>
+          <div class="roadmap-highlight" style="margin-bottom:12px; padding:12px; background: rgba(103, 65, 114, 0.07); border:1px solid rgba(103,65,114,0.2); border-radius:8px;">
+            <p><strong>Learn:</strong> UX research, interaction design, accessibility, prototyping tools.</p>
+            <p><strong>Do:</strong> Create high-fidelity prototypes, run usability tests, build portfolio case studies.</p>
+          </div>
+          <div class="roadmap-container">
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">✏️ Year 1 — Design Fundamentals</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Color theory, typography, basic design principles<br>
+                  <strong>Technologies:</strong> Figma, Adobe XD, Canva, basic HTML/CSS<br>
+                  <strong>Practice:</strong> Create 20+ design projects, study design systems<br>
+                  <strong>Certifications:</strong> Google UX Design, Adobe certifications<br>
+                  <strong>Expected CTC:</strong> ₹3-6 LPA (Internship)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Figma</span>
+                  <span class="skill-tag hot">Design Principles</span>
+                  <span class="skill-tag">Typography</span>
+                  <span class="skill-tag">Color Theory</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">👥 Year 2 — UX Research & Design</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> User research, wireframing, prototyping, usability testing<br>
+                  <strong>Technologies:</strong> Figma advanced, Sketch, InVision, Miro<br>
+                  <strong>Practice:</strong> Conduct user interviews, create interactive prototypes<br>
+                  <strong>Certifications:</strong> Nielsen Norman Group UX certs, Interaction Design<br>
+                  <strong>Expected CTC:</strong> ₹6-12 LPA (Junior Designer)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">User Research</span>
+                  <span class="skill-tag">Wireframing</span>
+                  <span class="skill-tag">Prototyping</span>
+                  <span class="skill-tag">Usability Testing</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div><div class="step-connector"></div></div>
+              <div class="step-body">
+                <div class="step-title">🚀 Year 3 — Advanced Design & Leadership</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Design systems, accessibility, design leadership<br>
+                  <strong>Technologies:</strong> Advanced Figma, Framer, design tokens, collaboration tools<br>
+                  <strong>Practice:</strong> Lead design projects, mentor juniors, create design systems<br>
+                  <strong>Certifications:</strong> Senior UX certifications, leadership programs<br>
+                  <strong>Expected CTC:</strong> ₹12-20 LPA (Senior Designer)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Design Systems</span>
+                  <span class="skill-tag">Accessibility</span>
+                  <span class="skill-tag">Leadership</span>
+                  <span class="skill-tag">Collaboration</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="roadmap-step">
+              <div class="step-line"><div class="step-dot"></div></div>
+              <div class="step-body">
+                <div class="step-title">🎯 Final Year — Design Strategy & Innovation</div>
+                <div class="step-desc">
+                  <strong>Core Skills:</strong> Strategic design thinking, innovation, executive communication<br>
+                  <strong>Technologies:</strong> Cutting-edge design tools, AI design tools, strategic frameworks<br>
+                  <strong>Practice:</strong> Strategic design initiatives, innovation projects, board-level presentations<br>
+                  <strong>Certifications:</strong> Design leadership, innovation management certs<br>
+                  <strong>Expected CTC:</strong> ₹18-35 LPA (Design Director)
+                </div>
+                <div class="step-tags">
+                  <span class="skill-tag hot">Strategic Design</span>
+                  <span class="skill-tag">Innovation</span>
+                  <span class="skill-tag">AI Design</span>
+                  <span class="skill-tag">Executive Communication</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Career Action Plan -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="section-title">🎯 Career Path Learn & Do Plan (All Tracks)</div>
+        <div class="insights-grid">
+          <div class="insight-card">
+            <h4>Software Engineer</h4>
+            <p><strong>Learn:</strong> DSA, OOP, system design, full-stack tools.</p>
+            <p><strong>Do:</strong> Build 6+ projects, 300+ LeetCode, mock interviews weekly.</p>
+          </div>
+          <div class="insight-card">
+            <h4>Data Science</h4>
+            <p><strong>Learn:</strong> Statistics, ML algorithms, data storytelling, MLOps.</p>
+            <p><strong>Do:</strong> Complete Kaggle kernels, end-to-end ML project, research summary.</p>
+          </div>
+          <div class="insight-card">
+            <h4>DevOps</h4>
+            <p><strong>Learn:</strong> Linux, CI/CD, containers, cloud IaC, monitoring.</p>
+            <p><strong>Do:</strong> Deploy microservices, build pipelines, run chaos tests.</p>
+          </div>
+          <div class="insight-card">
+            <h4>QA Automation</h4>
+            <p><strong>Learn:</strong> Test strategy, automation frameworks, API/performance testing.</p>
+            <p><strong>Do:</strong> Automate 100+ tests, integrate with CI, measure quality metrics.</p>
+          </div>
+          <div class="insight-card">
+            <h4>Product Manager</h4>
+            <p><strong>Learn:</strong> User research, product strategy, analytics, prioritization.</p>
+            <p><strong>Do:</strong> Conduct interviews, launch features, track OKRs, run experiments.</p>
+          </div>
+          <div class="insight-card">
+            <h4>UI/UX Designer</h4>
+            <p><strong>Learn:</strong> Design thinking, prototyping, UX research, accessibility.</p>
+            <p><strong>Do:</strong> Create design systems, usability tests, portfolio case studies.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Career Insights -->
+      <div class="card">
+        <div class="section-title">💡 Career Insights & Tips</div>
+        <div class="insights-grid">
+          <div class="insight-card">
+            <h4>🎓 Academic Performance</h4>
+            <p>Maintain 7+ CGPA for better placement opportunities. Focus on core CS subjects.</p>
+          </div>
+          <div class="insight-card">
+            <h4>💼 Internships Matter</h4>
+            <p>2-3 internships significantly boost your resume and final placement offers.</p>
+          </div>
+          <div class="insight-card">
+            <h4>🌟 Projects & Portfolio</h4>
+            <p>Build a strong GitHub portfolio. Quality over quantity - focus on impactful projects.</p>
+          </div>
+          <div class="insight-card">
+            <h4>🤝 Networking</h4>
+            <p>Connect with seniors, attend tech events, join communities like GDG, Women Who Code.</p>
+          </div>
+          <div class="insight-card">
+            <h4>📈 Continuous Learning</h4>
+            <p>Tech evolves fast. Stay updated with latest trends, tools, and best practices.</p>
+          </div>
+          <div class="insight-card">
+            <h4>💰 Salary Negotiation</h4>
+            <p>Research market rates, know your worth, practice negotiation skills.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPANIES -->
+    <div id="panel-companies" class="panel">
+      <div class="card">
+        <div class="section-title">Top companies hiring BTech IT freshers</div>
+        <div class="company-row"><div class="company-logo">TCS</div><div class="company-info"><div class="company-name">TCS</div><div class="company-type">Mass recruiter · Tata Group</div></div><span class="badge badge-green">High Volume</span></div>
+        <div class="company-row"><div class="company-logo" style="background:var(--color-background-warning);color:var(--color-text-warning)">INF</div><div class="company-info"><div class="company-name">Infosys</div><div class="company-type">Service · IT Giant</div></div><span class="badge badge-green">Beginner Friendly</span></div>
+        <div class="company-row"><div class="company-logo" style="background:var(--color-background-success);color:var(--color-text-success)">WIP</div><div class="company-info"><div class="company-name">Wipro</div><div class="company-type">Service · IT Giant</div></div><span class="badge badge-green">High Volume</span></div>
+        <div class="company-row"><div class="company-logo" style="background:var(--color-background-danger);color:var(--color-text-danger)">AMZ</div><div class="company-info"><div class="company-name">Amazon</div><div class="company-type">Product · FAANG</div></div><span class="badge badge-blue">Dream Company</span></div>
+        <div class="company-row"><div class="company-logo" style="background:var(--color-background-info);color:var(--color-text-info)">GGL</div><div class="company-info"><div class="company-name">Google</div><div class="company-type">Product · FAANG</div></div><span class="badge badge-blue">Dream Company</span></div>
+        <div class="company-row"><div class="company-logo" style="background:var(--color-background-secondary);color:var(--color-text-secondary)">FLP</div><div class="company-info"><div class="company-name">Flipkart</div><div class="company-type">Product · E-commerce</div></div><span class="badge badge-blue">Top Product</span></div>
+        <div class="company-row"><div class="company-logo" style="background:var(--color-background-warning);color:var(--color-text-warning)">ZOM</div><div class="company-info"><div class="company-name">Zomato / Swiggy</div><div class="company-type">Startup · Series D+</div></div><span class="badge badge-warn">Growing Fast</span></div>
+        <div class="company-row"><div class="company-logo" style="background:var(--color-background-success);color:var(--color-text-success)">PHN</div><div class="company-info"><div class="company-name">PhonePe / Razorpay</div><div class="company-type">Fintech · Unicorn</div></div><span class="badge badge-warn">High Pay</span></div>
+        <div class="company-row"><div class="company-logo" style="background:var(--color-background-info);color:var(--color-text-info)">MSF</div><div class="company-info"><div class="company-name">Microsoft</div><div class="company-type">Product · FAANG</div></div><span class="badge badge-blue">Dream Company</span></div>
+      </div>
+    </div>
+
+    <!-- INTERVIEW PREP -->
+    <div id="panel-interview" class="panel">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">Interview Rounds Breakdown</div>
+        <div style="margin-top: 12px;">
+          <div class="interview-round">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+              <span style="background: var(--color-background-info); color: var(--color-text-info); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px;">1</span>
+              <div style="font-weight: 600; color: var(--color-text-primary); font-size: 15px;">Online Assessment / Pre-Screen</div>
+            </div>
+            <div style="margin-left: 48px; padding-left: 12px; border-left: 2px solid var(--color-border-info);">
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">Duration:</span> 60-90 minutes</p>
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">What to expect:</span> 2-3 coding problems (easy-medium), MCQ on DSA/OOPS/DBMS</p>
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">Platforms:</span> HackerEarth, HackerRank, CodeSignal, Codility</p>
+              <p style="margin: 0; font-size: 13px; color: var(--color-text-warning;"><span style="font-weight: 500;">⚠️ Tip:</span> Focus on optimized solutions. Brute force might fail time/space limits.</p>
+            </div>
+          </div>
+
+          <div class="interview-round" style="margin-top: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+              <span style="background: var(--color-background-success); color: var(--color-text-success); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px;">2</span>
+              <div style="font-weight: 600; color: var(--color-text-primary); font-size: 15px;">Technical Interview - Round 1 (Coding)</div>
+            </div>
+            <div style="margin-left: 48px; padding-left: 12px; border-left: 2px solid var(--color-border-success);">
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">Duration:</span> 45-60 minutes (1v1 with engineer)</p>
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">What to expect:</span> Live coding on shared editor. 1-2 medium/hard problems. Q&A on code.</p>
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">Topics:</span> Arrays, Strings, Linked Lists, Trees, Graphs, HashMap, Sorting</p>
+              <p style="margin: 0; font-size: 13px; color: var(--color-text-warning;"><span style="font-weight: 500;">⚠️ Tip:</span> Explain your approach before coding. Ask clarifying questions. Discuss edge cases.</p>
+            </div>
+          </div>
+
+          <div class="interview-round" style="margin-top: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+              <span style="background: var(--color-background-warning); color: var(--color-text-warning); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px;">3</span>
+              <div style="font-weight: 600; color: var(--color-text-primary); font-size: 15px;">Technical Interview - Round 2 (System Design / DSA+)</div>
+            </div>
+            <div style="margin-left: 48px; padding-left: 12px; border-left: 2px solid var(--color-border-warning);">
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">Duration:</span> 45-60 minutes</p>
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">What to expect:</span> Hard DSA problems OR basic system design (for freshers: URL shortener, Chat app, Parking lot)</p>
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">Topics:</span> DP, Graphs, Recursion, Design Patterns basics</p>
+              <p style="margin: 0; font-size: 13px; color: var(--color-text-warning;"><span style="font-weight: 500;">⚠️ Tip:</span> Not all interviews have this. Some companies do back-to-back 2-3 technical rounds.</p>
+            </div>
+          </div>
+
+          <div class="interview-round" style="margin-top: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+              <span style="background: var(--color-background-danger); color: var(--color-text-danger); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px;">4</span>
+              <div style="font-weight: 600; color: var(--color-text-primary); font-size: 15px;">Behavioral / HR Round</div>
+            </div>
+            <div style="margin-left: 48px; padding-left: 12px; border-left: 2px solid var(--color-border-danger);">
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">Duration:</span> 20-30 minutes</p>
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">What to expect:</span> STAR method questions, team fit, motivation, negotiation (rarely)</p>
+              <p style="margin: 0 0 6px 0; font-size: 13px; color: var(--color-text-secondary;"><span style="font-weight: 500;">Topics:</span> Conflict resolution, teamwork, leadership, failure recovery, salary expectations</p>
+              <p style="margin: 0; font-size: 13px; color: var(--color-text-warning;"><span style="font-weight: 500;">⚠️ Tip:</span> This is often AFTER technical rounds pass. Most rejections come from technical, not HR.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">Coding Preparation Timeline</div>
+        <div style="margin-top: 12px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div style="background: var(--color-background-info); padding: 12px; border-radius: var(--border-radius-md);">
+              <div style="font-weight: 600; color: var(--color-text-info); margin-bottom: 8px;">Month 1-2: Foundation</div>
+              <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px;">
+                <li style="margin-bottom: 4px;">• Solve 30 Easy problems</li>
+                <li style="margin-bottom: 4px;">• Learn: Arrays, Strings, HashMap</li>
+                <li style="margin-bottom: 4px;">• Focus on understanding patterns</li>
+                <li style="margin-bottom: 4px;">• Write optimized solutions</li>
+              </ul>
+            </div>
+
+            <div style="background: var(--color-background-warning); padding: 12px; border-radius: var(--border-radius-md);">
+              <div style="font-weight: 600; color: var(--color-text-warning); margin-bottom: 8px;">Month 2-3: Intermediate</div>
+              <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px;">
+                <li style="margin-bottom: 4px;">• Solve 60+ Medium problems</li>
+                <li style="margin-bottom: 4px;">• Trees, Graphs, Recursion</li>
+                <li style="margin-bottom: 4px;">• Practice 2-3 problems daily</li>
+                <li style="margin-bottom: 4px;">• Track weak topics</li>
+              </ul>
+            </div>
+
+            <div style="background: var(--color-background-success); padding: 12px; border-radius: var(--border-radius-md);">
+              <div style="font-weight: 600; color: var(--color-text-success); margin-bottom: 8px;">Month 3-4: Advanced</div>
+              <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px;">
+                <li style="margin-bottom: 4px;">• Solve 30+ Hard problems</li>
+                <li style="margin-bottom: 4px;">• DP, System Design basics</li>
+                <li style="margin-bottom: 4px;">• Mock interviews weekly</li>
+                <li style="margin-bottom: 4px;">• Revise weak patterns</li>
+              </ul>
+            </div>
+
+            <div style="background: var(--color-background-danger); padding: 12px; border-radius: var(--border-radius-md);">
+              <div style="font-weight: 600; color: var(--color-text-danger); margin-bottom: 8px;">Month 4+: Polish</div>
+              <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px;">
+                <li style="margin-bottom: 4px;">• Solve 150+ total (goal)</li>
+                <li style="margin-bottom: 4px;">• Revisit old problems</li>
+                <li style="margin-bottom: 4px;">• Mock interviews 2x/week</li>
+                <li style="margin-bottom: 4px;">• Practice communication</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">Mock Interviews & Communication Practice</div>
+        <div style="margin-top: 12px;">
+          <div style="background: var(--color-background-secondary); padding: 12px; border-radius: var(--border-radius-md); margin-bottom: 12px;">
+            <div style="font-weight: 600; color: var(--color-text-primary); margin-bottom: 8px;">📋 Mock Interview Platforms</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px;">
+              <div>• <strong>Pramp</strong> - Peer interview, free</div>
+              <div>• <strong>Interviewing.io</strong> - Real ex-Google engineers</div>
+              <div>• <strong>LeetCode Premium</strong> - Mock interviews</div>
+              <div>• <strong>Exponent</strong> - Paid but comprehensive</div>
+              <div>• <strong>Peer sessions</strong> - With friends/groups</div>
+              <div>• <strong>YouTube</strong> - Watch mock interviews</div>
+            </div>
+          </div>
+
+          <div style="background: var(--color-background-info); padding: 12px; border-radius: var(--border-radius-md);">
+            <div style="font-weight: 600; color: var(--color-text-info); margin-bottom: 8px;">🎤 Communication Tips During Interviews</div>
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px;">
+              <li style="margin-bottom: 6px;"><span style="font-weight: 600;">1. Think Aloud:</span> Explain your thought process as you code. Helps interviewer understand your logic.</li>
+              <li style="margin-bottom: 6px;"><span style="font-weight: 600;">2. Ask Questions:</span> "Can I clarify constraints?" "What about edge cases?" Shows analytical thinking.</li>
+              <li style="margin-bottom: 6px;"><span style="font-weight: 600;">3. Discuss Trade-offs:</span> "This approach is O(n) time, O(1) space vs O(1) time, O(n) space" - shows understanding.</li>
+              <li style="margin-bottom: 6px;"><span style="font-weight: 600;">4. Acknowledge Mistakes:</span> If stuck, say "I need to think differently" instead of rushing. It's okay to pause.</li>
+              <li style="margin-bottom: 6px;"><span style="font-weight: 600;">5. Verify Solution:</span> Walk through test cases aloud. Shows attention to detail.</li>
+              <li style="margin-bottom: 6px;"><span style="font-weight: 600;">6. Time Management:</span> Allocate 5 min (clarify) + 20 min (code) + 5 min (test) = 30 min for 1 problem.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">Company-Based Interview Patterns</div>
+        <div style="margin-top: 12px;">
+          <div style="border: 1px solid var(--color-border-info); border-radius: var(--border-radius-md); margin-bottom: 12px;">
+            <div style="background: var(--color-background-info); padding: 10px 12px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; font-weight: 600; color: var(--color-text-info);">FAANG (Google, Amazon, Microsoft, Facebook, Apple)</div>
+            <div style="padding: 12px;">
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Rounds:</span> 2-3 technical + 1 HR</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Difficulty:</span> Hard - Very Hard (Medium on occasion)</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Time to Prepare:</span> 4-6 months</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Topics:</span> All DSA patterns + System Design</div>
+              <div style="color: var(--color-text-success); font-size: 13px;">✓ Tip: Study "Cracking the Coding Interview" book. Practice on Blind 75 list.</div>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--color-border-warning); border-radius: var(--border-radius-md); margin-bottom: 12px;">
+            <div style="background: var(--color-background-warning); padding: 10px 12px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; font-weight: 600; color: var(--color-text-warning);">Startups (Amazon, Flipkart, Zomato, etc.)</div>
+            <div style="padding: 12px;">
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Rounds:</span> 1-2 technical + 1 HR</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Difficulty:</span> Medium - Hard</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Time to Prepare:</span> 2-3 months</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Topics:</span> Common DSA patterns. They ask "asked by Google/Microsoft many times" type problems.</div>
+              <div style="color: var(--color-text-success); font-size: 13px;">✓ Tip: Quick hiring, less rigorous. Focus on clean code + communication.</div>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--color-border-success); border-radius: var(--border-radius-md); margin-bottom: 12px;">
+            <div style="background: var(--color-background-success); padding: 10px 12px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; font-weight: 600; color: var(--color-text-success);">Service-Based (TCS, Infosys, Wipro, Cognizant)</div>
+            <div style="padding: 12px;">
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Rounds:</span> 1 online + 1 Group Discussion + 1 HR</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Difficulty:</span> Easy - Medium (focus on fundamentals)</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Time to Prepare:</span> 6-8 weeks</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Topics:</span> OOPS, DBMS, Sorting, Basic DSA, Coding basics</div>
+              <div style="color: var(--color-text-success); font-size: 13px;">✓ Tip: High volume hiring. GPA matters. Communication matters more than coding perfection.</div>
+            </div>
+          </div>
+
+          <div style="border: 1px solid var(--color-border-danger); border-radius: var(--border-radius-md);">
+            <div style="background: var(--color-background-danger); padding: 10px 12px; border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; font-weight: 600; color: var(--color-text-danger);">Fintech (PhonePe, Razorpay, Paytm, Gojek)</div>
+            <div style="padding: 12px;">
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Rounds:</span> 2 technical (quick pace) + 1 HR</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Difficulty:</span> Medium - Hard (focus on optimization)</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Time to Prepare:</span> 3 months</div>
+              <div style="margin-bottom: 8px;"><span style="font-weight: 500;">Topics:</span> DSA patterns + SQL optimization + System design basics</div>
+              <div style="color: var(--color-text-success); font-size: 13px;">✓ Tip: Database queries are common. Practice SQL joins, indexing, queries.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">🎬 Live Mock Interview Practice</div>
+        <div id="mockInterview" style="margin-top: 12px;">
+          <!-- Mock Interview Selection -->
+          <div id="mockSelectPhase">
+            <div style="background: var(--color-background-secondary); padding: 16px; border-radius: var(--border-radius-md); margin-bottom: 12px;">
+              <div style="font-weight: 600; color: var(--color-text-primary); margin-bottom: 12px; font-size: 15px;">Select Interview Type</div>
+              
+              <div style="margin-bottom: 12px;">
+                <label style="display: block; font-weight: 500; margin-bottom: 8px; color: var(--color-text-primary);">Company Type:</label>
+                <select id="companySelect" style="width: 100%; padding: 8px; border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); font-size: 14px;">
+                  <option value="faang">FAANG (Google, Amazon, Microsoft)</option>
+                  <option value="startup">Startup (Flipkart, Zomato)</option>
+                  <option value="service">Service (TCS, Infosys)</option>
+                  <option value="fintech">Fintech (PhonePe, Razorpay)</option>
+                </select>
+              </div>
+
+              <div style="margin-bottom: 12px;">
+                <label style="display: block; font-weight: 500; margin-bottom: 8px; color: var(--color-text-primary);">Question Type:</label>
+                <select id="questionTypeSelect" style="width: 100%; padding: 8px; border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); font-size: 14px;">
+                  <option value="coding">Coding Problem</option>
+                  <option value="behavioral">Behavioral Question</option>
+                  <option value="system-design">System Design (Beginner)</option>
+                </select>
+              </div>
+
+              <div>
+                <label style="display: block; font-weight: 500; margin-bottom: 8px; color: var(--color-text-primary);">Difficulty:</label>
+                <select id="difficultySelect" style="width: 100%; padding: 8px; border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); font-size: 14px;">
+                  <option value="easy">Easy</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+
+              <button onclick="startMockInterview()" style="width: 100%; padding: 12px; background: var(--color-background-info); color: var(--color-text-info); border: none; border-radius: var(--border-radius-md); font-weight: 600; cursor: pointer; margin-top: 16px; font-size: 14px;">Start Mock Interview</button>
+            </div>
+          </div>
+
+          <!-- Mock Interview Session -->
+          <div id="mockSessionPhase" style="display: none;">
+            <div style="background: var(--color-background-warning); padding: 12px; border-radius: var(--border-radius-md); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+              <div style="font-weight: 600; color: var(--color-text-warning);">⏱️ Time Remaining: <span id="mockTimer">45:00</span></div>
+              <button onclick="endMockInterview()" style="padding: 6px 12px; background: var(--color-background-danger); color: var(--color-text-danger); border: none; border-radius: var(--border-radius-md); cursor: pointer; font-weight: 500; font-size: 13px;">End Interview</button>
+            </div>
+
+            <div style="background: var(--color-background-info); padding: 12px; border-radius: var(--border-radius-md); margin-bottom: 12px;">
+              <div style="font-weight: 600; color: var(--color-text-info); margin-bottom: 6px;">📝 Question:</div>
+              <div id="mockQuestion" style="color: var(--color-text-primary); font-size: 14px; line-height: 1.6;"></div>
+              <div id="mockExamples" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(25, 118, 210, 0.3);"></div>
+            </div>
+
+            <div style="background: var(--color-background-secondary); padding: 12px; border-radius: var(--border-radius-md); margin-bottom: 12px;">
+              <label style="display: block; font-weight: 600; margin-bottom: 8px; color: var(--color-text-primary);">Your Solution (Python/Java/C++):</label>
+              <textarea id="mockAnswer" style="width: 100%; height: 200px; padding: 10px; border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); font-family: 'Courier New', monospace; font-size: 12px; resize: vertical;" placeholder="Write your code here..."></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+              <button onclick="submitMockAnswer()" style="padding: 10px 16px; background: var(--color-background-success); color: var(--color-text-success); border: none; border-radius: var(--border-radius-md); cursor: pointer; font-weight: 600; font-size: 14px;">Submit Answer</button>
+              <button onclick="skipQuestion()" style="padding: 10px 16px; background: var(--color-background-secondary); color: var(--color-text-primary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); cursor: pointer; font-weight: 600; font-size: 14px;">Skip Question</button>
+            </div>
+          </div>
+
+          <!-- Mock Interview Results -->
+          <div id="mockResultsPhase" style="display: none;">
+            <div id="mockFeedback"></div>
+            <button onclick="restartMockInterview()" style="width: 100%; padding: 12px; background: var(--color-background-info); color: var(--color-text-info); border: none; border-radius: var(--border-radius-md); font-weight: 600; cursor: pointer; margin-top: 12px; font-size: 14px;">Try Another Question</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px;">
+          <div style="border-left: 4px solid var(--color-border-success); padding-left: 12px;">
+            <div style="font-weight: 600; color: var(--color-text-success); margin-bottom: 10px;">✓ DO:</div>
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px;">
+              <li style="margin-bottom: 6px;">✓ Test your audio/video before call</li>
+              <li style="margin-bottom: 6px;">✓ Sit in quiet, well-lit room</li>
+              <li style="margin-bottom: 6px;">✓ Have water nearby</li>
+              <li style="margin-bottom: 6px;">✓ Start 5 min before call</li>
+              <li style="margin-bottom: 6px;">✓ Smile during HR round</li>
+              <li style="margin-bottom: 6px;">✓ Ask interviewer questions too</li>
+              <li style="margin-bottom: 6px;">✓ Admit if you don't know</li>
+              <li style="margin-bottom: 6px;">✓ Thank interviewer at end</li>
+            </ul>
+          </div>
+          <div style="border-left: 4px solid var(--color-border-danger); padding-left: 12px;">
+            <div style="font-weight: 600; color: var(--color-text-danger); margin-bottom: 10px;">✗ DON'T:</div>
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 13px;">
+              <li style="margin-bottom: 6px;">✗ Go to bathroom mid-interview</li>
+              <li style="margin-bottom: 6px;">✗ Eat or drink during call</li>
+              <li style="margin-bottom: 6px;">✗ Check phone/notifications</li>
+              <li style="margin-bottom: 6px;">✗ Rush to code immediately</li>
+              <li style="margin-bottom: 6px;">✗ Copy-paste entire solution</li>
+              <li style="margin-bottom: 6px;">✗ Lie about experience</li>
+              <li style="margin-bottom: 6px;">✗ Argue with interviewer</li>
+              <li style="margin-bottom: 6px;">✗ Ask about salary in first round</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUME TIPS -->
+    <div id="panel-resume" class="panel">
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">What Your Resume MUST Contain</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px;">
+          <div style="border-left: 3px solid var(--color-border-info); padding-left: 12px;">
+            <div style="font-weight: 600; color: var(--color-text-primary); margin-bottom: 8px;">Essential Sections</div>
+            <ul style="list-style: none; padding: 0;">
+              <li style="margin-bottom: 6px;">✓ Contact Information (Phone, Email, LinkedIn, GitHub)</li>
+              <li style="margin-bottom: 6px;">✓ Professional Summary / Objective (2-3 lines max)</li>
+              <li style="margin-bottom: 6px;">✓ Technical Skills (Categorized by language/framework)</li>
+              <li style="margin-bottom: 6px;">✓ Education (Degree, College, CGPA, Relevant Coursework)</li>
+              <li style="margin-bottom: 6px;">✓ Projects (3-4 with links and tech stack)</li>
+              <li style="margin-bottom: 6px;">✓ Experience / Internships (if any)</li>
+              <li style="margin-bottom: 6px;">✓ Certifications & Awards</li>
+            </ul>
+          </div>
+          <div style="border-left: 3px solid var(--color-border-warning); padding-left: 12px;">
+            <div style="font-weight: 600; color: var(--color-text-primary); margin-bottom: 8px;">What NOT to Include</div>
+            <ul style="list-style: none; padding: 0;">
+              <li style="margin-bottom: 6px;">✗ Personal photo (unless specifically requested)</li>
+              <li style="margin-bottom: 6px;">✗ Marital status, age, or unnecessary personal details</li>
+              <li style="margin-bottom: 6px;">✗ Irrelevant hobbies or interests</li>
+              <li style="margin-bottom: 6px;">✗ Weak GPA (if below 7.0, consider omitting)</li>
+              <li style="margin-bottom: 6px;">✗ Typos, grammar mistakes, or formatting issues</li>
+              <li style="margin-bottom: 6px;">✗ Multiple page resume (1 page for freshers)</li>
+              <li style="margin-bottom: 6px;">✗ Generic objectives like "Seeking growth opportunities"</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">What Recruiters Look For</div>
+        <div style="margin-top: 12px;">
+          <div class="resume-focus-item">
+            <div style="font-weight: 600; color: var(--color-text-info); margin-bottom: 6px;">1. Tech Stack Alignment (First 30 Seconds)</div>
+            <p style="margin: 0; color: var(--color-text-secondary); font-size: 14px;">Recruiter scans for matching skills from JD. Use exact tech names: "Python", not "Coding"; "React.js", not "Frontend Framework"</p>
+          </div>
+
+          <div class="resume-focus-item">
+            <div style="font-weight: 600; color: var(--color-text-info); margin-bottom: 6px;">2. Quantifiable Impact (Projects/Experience)</div>
+            <p style="margin: 0; color: var(--color-text-secondary); font-size: 14px;">"Optimized API response time from 300ms to 45ms" beats "Improved performance". Numbers show tangible results.</p>
+          </div>
+
+          <div class="resume-focus-item">
+            <div style="font-weight: 600; color: var(--color-text-info); margin-bottom: 6px;">3. GitHub & Live Demo Links</div>
+            <p style="margin: 0; color: var(--color-text-secondary); font-size: 14px;">Make your projects clickable. If repo is private, share a live link or code snippets. Shows you can actually code.</p>
+          </div>
+
+          <div class="resume-focus-item">
+            <div style="font-weight: 600; color: var(--color-text-info); margin-bottom: 6px;">4. Real Experience (Even Freelance Counts)</div>
+            <p style="margin: 0; color: var(--color-text-secondary); font-size: 14px;">Freelance projects, open-source contributions, or hackathons count. Show you've shipped something, anywhere.</p>
+          </div>
+
+          <div class="resume-focus-item">
+            <div style="font-weight: 600; color: var(--color-text-info); margin-bottom: 6px;">5. Action Verbs & Power Words</div>
+            <p style="margin: 0; color: var(--color-text-secondary); font-size: 14px;">Use: Developed, Engineered, Architected, Optimized, Deployed, Integrated. Avoid: Worked on, Helped with, Responsible for.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div class="section-title">ATS-Friendly Resume Guide</div>
+        <div style="background-color: var(--color-background-secondary); padding: 12px; border-radius: var(--border-radius-md); margin-top: 12px; margin-bottom: 12px;">
+          <div style="color: var(--color-text-danger); font-weight: 600; margin-bottom: 8px;">⚠️ ATS (Applicant Tracking System) Problem:</div>
+          <p style="margin: 0 0 8px 0; color: var(--color-text-secondary); font-size: 13px;">80% of resumes are rejected by ATS before reaching a recruiter. Your beautiful design means nothing if ATS can't read it.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+          <div>
+            <div style="font-weight: 600; color: var(--color-text-success); margin-bottom: 8px;">✓ ATS LOVES:</div>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+              <li style="margin-bottom: 5px; font-size: 13px;">Simple fonts: Arial, Calibri, Helvetica</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">12pt font size minimum</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Standard bullet points (•, -, *)</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Plain text formatting</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Single column layout</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">PDF format (sometimes)</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Standard section headings</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Horizontal lines only</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-weight: 600; color: var(--color-text-danger); margin-bottom: 8px;">✗ ATS HATES:</div>
+            <ul style="list-style: none; padding: 0; margin: 0;">
+              <li style="margin-bottom: 5px; font-size: 13px;">Fancy fonts (Cursive, Decorative)</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Text in images or graphics</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Tables with merged cells</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Multiple columns</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Headers/footers</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Unusual symbols or icons</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Colored text heavily</li>
+              <li style="margin-bottom: 5px; font-size: 13px;">Background colors/images</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="background-color: var(--color-background-info); padding: 12px; border-radius: var(--border-radius-md); margin-top: 12px;">
+          <div style="font-weight: 600; color: var(--color-text-info); margin-bottom: 6px;">💡 Pro Tip: Two Versions</div>
+          <p style="margin: 0; color: var(--color-text-secondary); font-size: 13px;">Keep a beautiful version for manual submissions and an ATS-friendly version for online portals. Save as .docx for ATS compatibility.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Optimize Your Resume Here</div>
+        <div style="margin-top: 12px;">
+          <div style="background-color: var(--color-background-info); padding: 12px; border-radius: var(--border-radius-md); margin-bottom: 12px;">
+            <p style="margin: 0; color: var(--color-text-info); font-size: 14px; font-weight: 500;">Upload your resume (PDF/DOC) to get instant ATS compatibility feedback and improvement suggestions:</p>
+          </div>
+
+          <div style="border: 2px dashed var(--color-border-info); padding: 16px; border-radius: var(--border-radius-md); text-align: center;">
+            <input type="file" id="resumeUpload" accept=".pdf,.doc,.docx,.txt" style="display: none;">
+            <button onclick="document.getElementById('resumeUpload').click()" style="background: var(--color-background-info); color: var(--color-text-info); border: none; padding: 10px 20px; border-radius: var(--border-radius-md); font-weight: 600; cursor: pointer; font-size: 14px;">Choose Resume File</button>
+            <p style="margin: 8px 0 0 0; color: var(--color-text-secondary); font-size: 12px;">PDF, DOC, or DOCX format (Max 5MB)</p>
+          </div>
+
+          <div id="resumeAnalysis" style="margin-top: 16px; display: none;">
+            <div style="background-color: var(--color-background-success); padding: 12px; border-radius: var(--border-radius-md); margin-bottom: 12px;">
+              <div style="font-weight: 600; color: var(--color-text-success); margin-bottom: 8px;">✓ ATS Compatibility Check</div>
+              <div id="atsCheckList" style="font-size: 13px; color: var(--color-text-primary);"></div>
+            </div>
+
+            <div style="background-color: var(--color-background-warning); padding: 12px; border-radius: var(--border-radius-md); margin-bottom: 12px;">
+              <div style="font-weight: 600; color: var(--color-text-warning); margin-bottom: 8px;">⚠️ Improvement Areas</div>
+              <div id="improvementList" style="font-size: 13px; color: var(--color-text-primary);"></div>
+            </div>
+
+            <div style="background-color: var(--color-background-info); padding: 12px; border-radius: var(--border-radius-md);">
+              <div style="font-weight: 600; color: var(--color-text-info); margin-bottom: 8px;">💡 My Recommendations</div>
+              <div id="recommendationList" style="font-size: 13px; color: var(--color-text-primary);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESOURCES -->
+    <div id="panel-resources" class="panel">
+      <div class="grid2">
+        <div class="card">
+          <div class="section-title">DSA & Coding Practice</div>
+          <div class="resource-link" onclick="openLink('https://leetcode.com')"><div class="res-icon">LC</div><div><div class="res-title">LeetCode</div><div class="res-sub">Best for interview-style problems</div></div></div>
+          <div class="resource-link" onclick="openLink('https://www.geeksforgeeks.org')"><div class="res-icon">GG</div><div><div class="res-title">GeeksForGeeks</div><div class="res-sub">Theory + practice problems</div></div></div>
+          <div class="resource-link" onclick="openLink('https://codeforces.com')"><div class="res-icon">CF</div><div><div class="res-title">Codeforces</div><div class="res-sub">Competitive programming</div></div></div>
+          <div class="resource-link" onclick="openLink('https://www.hackerrank.com')"><div class="res-icon">HR</div><div><div class="res-title">HackerRank</div><div class="res-sub">Certifications recruiters check</div></div></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Jobs & Internships</div>
+          <div class="resource-link" onclick="openLink('https://www.linkedin.com/jobs')"><div class="res-icon">LI</div><div><div class="res-title">LinkedIn Jobs</div><div class="res-sub">Primary job discovery platform</div></div></div>
+          <div class="resource-link" onclick="openLink('https://internshala.com')"><div class="res-icon">IS</div><div><div class="res-title">Internshala</div><div class="res-sub">Best for Indian internships</div></div></div>
+          <div class="resource-link" onclick="openLink('https://www.naukri.com')"><div class="res-icon">NK</div><div><div class="res-title">Naukri</div><div class="res-sub">Huge job listing database</div></div></div>
+          <div class="resource-link" onclick="openLink('https://unstop.com')"><div class="res-icon">UN</div><div><div class="res-title">Unstop</div><div class="res-sub">Hackathons + fresher jobs</div></div></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Free Learning</div>
+          <div class="resource-link" onclick="openLink('https://www.freecodecamp.org')"><div class="res-icon">FC</div><div><div class="res-title">freeCodeCamp</div><div class="res-sub">Full-stack web dev (free)</div></div></div>
+          <div class="resource-link" onclick="openLink('https://roadmap.sh')"><div class="res-icon">RM</div><div><div class="res-title">roadmap.sh</div><div class="res-sub">Visual roadmaps for every role</div></div></div>
+          <div class="resource-link" onclick="openLink('https://cs50.harvard.edu')"><div class="res-icon">CS</div><div><div class="res-title">CS50 (Harvard)</div><div class="res-sub">Best CS fundamentals course (free)</div></div></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Certifications Worth Getting</div>
+          <div class="resource-link" onclick="openLink('https://aws.amazon.com/certification')"><div class="res-icon">AW</div><div><div class="res-title">AWS Cloud Practitioner</div><div class="res-sub">Most valued cloud cert for freshers</div></div></div>
+          <div class="resource-link" onclick="openLink('https://www.coursera.org/google')"><div class="res-icon">GC</div><div><div class="res-title">Google IT / Data Analytics</div><div class="res-sub">Coursera — recruiters recognise it</div></div></div>
+          <div class="resource-link" onclick="openLink('https://www.hackerrank.com/skills-verification')"><div class="res-icon">HR</div><div><div class="res-title">HackerRank Skills Badge</div><div class="res-sub">Add to LinkedIn & resume</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
